@@ -1,0 +1,59 @@
+/* Páginas de oferta e do dia. Mesma linguagem do site principal: papel claro, tinta escura, botões retangulares. */
+:root {
+  --papel: #fefefe;
+  --tinta: #1c1816;
+  --tinta-suave: #5f5650;
+  --linha: #1c1816;
+  --filete: #e4dfda;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--papel); color: var(--tinta); font-family: var(--sans); line-height: 1.45 }
+
+.pagina { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: .9rem;
+  padding-block: 1rem 2.5rem;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px)) }
+
+.marca { margin: 0; text-align: center; font-weight: 500; font-size: .78rem; letter-spacing: .34em; text-transform: uppercase; padding-left: .34em }
+
+.foto { display: block; width: 100%; height: auto; max-height: 36vh; object-fit: contain; background: #f4f1ee }
+.titulo { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(1.25rem, 5.6vw, 1.5rem); line-height: 1.2; text-wrap: balance; text-align: center }
+
+.preco { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .2rem .7rem }
+.preco-agora { font-family: var(--serif); font-weight: 600; font-size: 2rem; line-height: 1 }
+.preco-de { color: var(--tinta-suave); text-decoration: line-through; font-size: .95rem }
+.desconto { font-size: .8rem; font-weight: 500; letter-spacing: .06em; border: 1px solid var(--linha); padding: .05rem .4rem }
+.urgencia, .nota-preco { margin: 0; text-align: center; font-size: .82rem; color: var(--tinta-suave) }
+
+.botoes { display: flex; flex-direction: column; gap: .6rem }
+.botao { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: .4rem .6rem; text-align: center; text-decoration: none;
+  color: var(--tinta); background: var(--papel); border: 1.5px solid var(--linha); border-radius: 0;
+  font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.1rem; text-transform: uppercase;
+  -webkit-tap-highlight-color: transparent; transition: background-color .15s ease, color .15s ease }
+.botao.principal { background: var(--tinta); color: var(--papel) }
+.botao:hover { background: var(--tinta); color: var(--papel) }
+.botao.principal:hover { background: var(--papel); color: var(--tinta) }
+.botao:focus-visible { outline: 2px solid var(--tinta); outline-offset: 4px }
+
+.rodape { text-align: center; padding-top: 1rem; border-top: 1px solid var(--filete) }
+.aviso { margin: 0 auto; max-width: 40ch; font-size: .76rem; line-height: 1.6; color: var(--tinta-suave) }
+
+/* Página do dia */
+.lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .7rem }
+.cartao { display: flex; gap: .8rem; align-items: center; text-decoration: none; color: inherit; border: 1.5px solid var(--linha); padding: .5rem }
+.cartao img { width: 76px; height: 76px; object-fit: contain; background: #f4f1ee; flex: none }
+.cartao-texto { display: flex; flex-direction: column; gap: .2rem; min-width: 0 }
+.cartao-titulo { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; line-height: 1.2 }
+.cartao-preco { font-size: .9rem; color: var(--tinta-suave) }
+.vazio { margin: 0; text-align: center; font-family: var(--serif); font-weight: 600; font-size: 1.4rem }
+
+@media (prefers-reduced-motion: reduce) { .botao { transition: none } }
+
+/* Link do anúncio: o que é o grupo, em três linhas. */
+.fatos { gap: .35rem; text-align: center; font-size: 1.05rem }
+.pagina:has(.fatos) { min-height: 100vh; min-height: 100dvh; justify-content: center; gap: 1.4rem }
+.pagina:has(.fatos) .titulo { font-size: clamp(2rem, 9vw, 2.6rem) }
